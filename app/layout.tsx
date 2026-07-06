@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Tenor_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const tenorSans = Tenor_Sans({
+  weight: "400",
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -25,9 +26,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${tenorSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col relative">
+        <header>
+          <div className="w-full flex justify-center mt-4 fixed z-2">
+            <div className="w-150 flex justify-between items-center bg-[#161616]/5 px-4 py-3 rounded-md backdrop-blur-xl">
+              <p className="text-xl font-sans tracking-widest">NADI</p>
+              <button>menu</button>
+            </div>
+          </div>
+        </header>
+        {children}
+      </body>
     </html>
   );
 }

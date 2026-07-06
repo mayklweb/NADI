@@ -2,64 +2,86 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main className="w-full h-full relative">
+      <div className="w-full h-full absolute top-0">
+        {/* HERO */}
+        <section>
+          <div className="w-full aspect-video align-bottom">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/hero-image.jpg"
+              alt="Hero Image"
+              width={1920}
+              height={1080}
+              className="w-full h-full object-cover object-bottom align-bottom"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          </div>
+        </section>
+        {/* ABOUT */}
+        <section>
+          <div className="container">
+            <div className="w-full h-screen flex ">
+              <div className="w-5/10 flex items-start mt-20 ">
+                <p className="text-xl font-light font-inter tracking-wide text-justify">
+                  <span className="text-2xl font-sans tracking-widest">
+                    NADI
+                  </span>{" "}
+                  — это место, где атмосфера говорит сама за себя. Изысканный
+                  интерьер, любимые блюда и уют, который хочется разделить с
+                  близкими. Мы создаём пространство, где время замедляется, а
+                  каждая деталь работает на ваш комфорт. Летняя терраса, живая
+                  атмосфера и внимание к каждому гостю — это и есть
+                  <span className="text-2xl font-sans tracking-widest">
+                    {" "}
+                    NADI
+                  </span>
+                  . Приходите однажды — и у вас появится своё любимое место.
+                </p>
+              </div>
+              <div className="flex items-end justify-end aspect-3/2 w-5/10 mb-10">
+                <div>
+                  <Image
+                    src="/about-image.jpg"
+                    alt="About Image"
+                    width={400}
+                    height={300}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* GALLERY */}
+        <section>
+          <div className="container">
+            <div className="w-full h-full flex items-center justify-center">
+              <div className="flex items-center justify-center aspect-video w-full h-full">
+                <Image
+                  src="/gallery-image.jpg"
+                  alt="Gallery Image"
+                  width={1920 / 2}
+                  height={1080 / 2}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* MENU */}
+        <section>
+          <div className="w-full h-screen bg-[#B38F6F]">
+            <div className="container">
+              <div className="w-full h-full">
+                <div className="w-5/10 h-full"></div>
+                <div className="w-5/10 h-full bg-[#F2F1ED]"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
